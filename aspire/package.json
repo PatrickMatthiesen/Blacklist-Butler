@@ -7,29 +7,27 @@
     "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "scripts": {
-    "aspire:lint": "oxlint --type-aware --tsconfig tsconfig.apphost.json apphost.mts --deny-warnings",
+    "aspire:lint": "bun lint --no-script --type-aware --max-warnings=0 --tsconfig tsconfig.apphost.json apphost.mts",
     "aspire:start": "aspire run",
     "aspire:build": "tsc -p tsconfig.apphost.json",
     "aspire:dev": "tsc --watch -p tsconfig.apphost.json",
-    "lint": "npm run aspire:lint",
-    "predev": "npm run aspire:lint",
-    "dev": "npm run aspire:start",
-    "prebuild": "npm run aspire:lint",
-    "build": "npm run aspire:build",
-    "watch": "npm run aspire:dev"
+    "lint": "bun run aspire:lint",
+    "check": "bun check --no-script -p tsconfig.apphost.json",
+    "predev": "bun run aspire:lint",
+    "dev": "bun run aspire:start",
+    "prebuild": "bun run aspire:lint",
+    "build": "bun run aspire:build",
+    "watch": "bun run aspire:dev"
   },
   "dependencies": {
-    "vscode-jsonrpc": "^8.2.0"
+    "vscode-jsonrpc": "^8.2.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "nodemon": "^3.1.14",
-    "oxlint": "^1.91.0",
-    "oxlint-tsgolint": "^7.0.2005",
-    "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "overrides": {
-    "minimatch": "11.0.4"
+    "minimatch": "11.0.21"
   }
 }

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "bun src/index.ts --watch",
     "start": "bun src/index.ts",
-    "lint": "oxlint src tests --deny-warnings",
+    "lint": "bun lint --no-script src tests --max-warnings=0",
     "typecheck": "bun check --no-script",
     "test": "bun test",
     "migrate:postgres-schema": "bun src/Postgres/apply-migrations.ts",
@@ -27,28 +27,22 @@
   },
   "homepage": "https://github.com/DarkLordOfDeadstiny/Blacklist-Butler#readme",
   "dependencies": {
-    "@supabase/supabase-js": "^2.119.0",
+    "@supabase/supabase-js": "^2.121.0",
     "discord.js": "14.28.1",
-    "firebase-admin": "14.5.0"
+    "firebase-admin": "14.7.0"
   },
   "devDependencies": {
-    "@types/bun": "1.4.4",
-    "@types/node": "^25.9.9",
-    "nodemon": "^3.1.14",
-    "oxlint": "^1.91.0",
-    "tsx": "^4.23.15"
+    "@types/bun": "1.5.0",
+    "@types/node": "^26.6.12"
   },
   "type": "module",
   "engines": {
-    "bun": ">=1.4.4",
+    "bun": ">=1.5.0",
     "node": "^22.13.0 || >=24"
   },
-  "overrides": {
-    "minimatch": "11.0.4",
-    "glob": "14.0.3"
-  },
   "patchedDependencies": {
-    "@supabase/auth-js@2.119.0": "patches/@supabase%2Fauth-js@2.119.0.patch",
-    "gaxios@7.3.1": "patches/gaxios@7.3.1.patch"
+    "gaxios@7.3.1": "patches/gaxios@7.3.1.patch",
+    "@sapphire/shapeshift@4.0.0": "patches/@sapphire%2Fshapeshift@4.0.0.patch",
+    "@supabase/auth-js@2.121.0": "patches/@supabase%2Fauth-js@2.121.0.patch"
   }
 }

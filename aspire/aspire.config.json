@@ -4,7 +4,7 @@
     "language": "typescript/nodejs"
   },
   "sdk": {
-    "version": "17.0.0-preview.1.26553.5"
+    "version": "17.1.0-preview.1.26621.2"
   },
   "channel": "daily",
   "profiles": {
@@ -17,8 +17,8 @@
     }
   },
   "packages": {
-    "Aspire.Hosting.JavaScript": "17.0.0-preview.1.26553.5",
-    "Aspire.Hosting.PostgreSQL": "17.0.0-preview.1.26553.5",
-    "Aspire.Hosting.Docker": "17.0.0-preview.1.26553.5"
+    "Aspire.Hosting.JavaScript": "17.1.0-preview.1.26621.2",
+    "Aspire.Hosting.PostgreSQL": "17.1.0-preview.1.26621.2",
+    "Aspire.Hosting.Docker": "17.1.0-preview.1.26621.2"
   }
 }

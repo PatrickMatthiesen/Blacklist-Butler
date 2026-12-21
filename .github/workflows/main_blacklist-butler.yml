@@ -35,6 +35,8 @@ jobs:
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.5.0'
 
       - name: Install Aspire CLI
         run: |
@@ -42,7 +44,7 @@ jobs:
           echo "$HOME/.aspire/bin" >> "$GITHUB_PATH"
 
       - name: Install Aspire AppHost dependencies
-        run: npm install
+        run: bun install --frozen-lockfile
         working-directory: ./aspire
 
       - name: Publish Aspire Docker Compose artifacts
@@ -73,7 +75,7 @@ jobs:
           compose=(docker --context "$DOCKER_CONTEXT_NAME" compose -p blacklist-butler -f aspire/aspire-output/docker-compose.yaml)
           trap '"${compose[@]}" logs --no-color --tail 80 postgres apply-migrations || true; docker context rm "$DOCKER_CONTEXT_NAME" || true' EXIT
 
-          # The bot and migrations use the same dockerfile, so we only need to build once. 
+          # The shared image contains the compiled bot and the Bun migration scripts.
           docker --context "$DOCKER_CONTEXT_NAME" build -t "$BOT_IMAGE" .
           # Compose's service_started dependency does not wait for PostgreSQL readiness.
           "${compose[@]}" up -d postgres

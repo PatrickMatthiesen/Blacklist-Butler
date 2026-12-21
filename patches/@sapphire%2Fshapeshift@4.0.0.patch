@@ -1,0 +1,14 @@
+diff --git a/dist/cjs/index.d.cts b/dist/cjs/index.d.cts
+index 2a241e377cf81e6afffa990f689912481c386302..c774902ed7fad14a554abd1d167ba8e02ebc777d 100644
+--- a/dist/cjs/index.d.cts
++++ b/dist/cjs/index.d.cts
+@@ -1 +1 @@
+-import { InspectOptionsStylized } from 'util';
++import type { InspectContext as InspectOptionsStylized } from 'util';
+diff --git a/dist/esm/index.d.mts b/dist/esm/index.d.mts
+index 2a241e377cf81e6afffa990f689912481c386302..c774902ed7fad14a554abd1d167ba8e02ebc777d 100644
+--- a/dist/esm/index.d.mts
++++ b/dist/esm/index.d.mts
+@@ -1 +1 @@
+-import { InspectOptionsStylized } from 'util';
++import type { InspectContext as InspectOptionsStylized } from 'util';

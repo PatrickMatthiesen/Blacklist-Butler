@@ -35,8 +35,8 @@ const applyMigrations = builder.addJavaScriptApp('apply-migrations', '..', {
 const bot = builder.addJavaScriptApp("bot", "..")
     .withBun()
     .publishAsDockerFile(async (container) => {
-        await container.withEntrypoint('bun');
-        await container.withArgs(['src/index.ts']);
+        await container.withEntrypoint('/app/blacklist-butler');
+        await container.withArgs([]);
     })
     .publishAsDockerComposeService(async (_, service) => {
         await service.restart.set('unless-stopped');
@@ -47,10 +47,8 @@ const bot = builder.addJavaScriptApp("bot", "..")
     .waitForCompletion(applyMigrations)
     .withReference(postgres);
 
-if (await builder.environment().isDevelopment()) {
-    await bot.withRunScript('dev');
-} else {
-    await bot.withRunScript('src/index.ts');
+if (await builder.executionContext().isRunMode()) {
+    await bot.withRunScript(await builder.environment().isDevelopment() ? 'dev' : 'src/index.ts');
 }
 
 await builder.build().run();
