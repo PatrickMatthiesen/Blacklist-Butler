@@ -13,7 +13,7 @@ updates:
         update-types:
           - "minor"
           - "patch"
-  - package-ecosystem: "npm"
+  - package-ecosystem: "bun"
     directory: "/aspire"
     schedule:
       interval: "weekly"

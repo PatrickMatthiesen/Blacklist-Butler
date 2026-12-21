@@ -107,26 +107,30 @@ bun run migrate:supabase-to-postgres -- --replace
 A TypeScript Aspire AppHost is available under 'aspire/' and models the bot container plus PostgreSQL for local runs and Docker Compose publishing.
 
 1. Install the Aspire CLI and Docker prerequisites for your machine.
-2. Open a command prompt in 'aspire/' and run 'npm install'.
+2. In `aspire/`, run `bun install --frozen-lockfile`.
 3. Run 'aspire run' and provide the Discord token parameter when prompted.
 
 ## Development checks
 
-Use Bun 1.4.4 or later. `bun run typecheck` uses Bun's built-in checker and reads `tsconfig.json`, including its strict library checks. The Aspire build still uses `tsc` to emit JavaScript.
+Use Bun 1.5.0 or later. Run these commands in the repository root.
 
 ```bash
 bun install --frozen-lockfile
-bun run lint
-bun run typecheck
+bun lint
+bun check
 bun test
 ```
 
 The bot uses discord.js command builders and explicit handlers in `src/commands/index.ts`. At startup, it registers commands in each guild it belongs to. Command tests run without a Discord token or external storage services.
 
-Oxlint checks the bot and its tests using the root `.oxlintrc.json`. Run `bun run lint` inside `aspire/` for the separate AppHost rules, including type-aware unhandled-promise checks using `tsconfig.apphost.json`. The bot does not need the TypeScript compiler package; Aspire retains it to emit JavaScript.
+Bun lints the bot and its tests. `bun check` checks the bot source and its dependencies' type declarations under the strict settings in `tsconfig.json`.
 
-The bot uses Node 25 declarations because Sapphire, a discord.js dependency, imports a type removed in Node 26 declarations. The Aspire project keeps JSON-RPC 8 because its generated SDK imports `vscode-jsonrpc/node.js`.
+In `aspire/`, run `aspire restore` to generate the AppHost modules before the first check. Run `bun lint` for unhandled promises and `bun check` for AppHost types. Bun reads both projects' `.oxlintrc.json` files directly. Aspire still uses TypeScript to emit JavaScript and Nodemon for AppHost watch mode.
 
-Bun applies the checked-in `patches/` files to Supabase Auth and Gaxios declarations. These correct conflicts with TypeScript's WebAuthn types and Bun's `fetch.preconnect` property; they do not change runtime code. Recheck the patches when upgrading those packages. Both Dockerfiles copy the patches before installing dependencies.
+Bun patches the type declarations for Sapphire, Supabase Auth and Gaxios to work with Node 26, WebAuthn and Bun's fetch types. Aspire uses vscode-jsonrpc 8 because its generated SDK imports `vscode-jsonrpc/node.js`.
 
-The root manifest overrides Glob and Minimatch to patched versions outside some parent packages' declared ranges. The Aspire manifest also overrides Minimatch. Recheck these overrides when updating Firebase or development tools, and remove them once the parent packages require patched versions.
+## Deployment
+
+Docker and the manual Azure workflow compile the bot with Bun 1.5.0's experimental `bun build --compile --aot`. Supply credentials through environment variables at runtime. The executable does not load a local `.env` file by default.
+
+Local development runs TypeScript directly. The Docker image also includes Bun and the source files for database migrations. Aspire runs `bun migrate:postgres-schema` before it starts `/app/blacklist-butler`.

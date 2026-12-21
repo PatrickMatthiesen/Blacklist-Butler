@@ -1,7 +1,7 @@
 # Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
 # More GitHub Actions for Azure: https://github.com/Azure/actions
 
-name: Build and deploy Node.js app to Azure Web App - blacklist-butler
+name: Build and deploy Blacklist Butler to Azure Web App
 
 on:
   # push:
@@ -30,12 +30,22 @@ jobs:
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.5.0'
 
-      - name: bun install
-        run: bun install --production
+      - name: Build AOT executable
+        run: |
+          bun install --frozen-lockfile
+          bun build --compile --aot src/index.ts --outfile blacklist-butler
+          chmod 0755 blacklist-butler
 
-      - name: Zip artifact for deployment
-        run: zip release.zip ./* -r
+      - name: Zip and verify deployment artifact
+        run: |
+          zip release.zip blacklist-butler
+          extracted_dir=$(mktemp -d)
+          trap 'rm -rf "$extracted_dir"' EXIT
+          unzip -q release.zip -d "$extracted_dir"
+          test -x "$extracted_dir/blacklist-butler"
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v7
@@ -73,4 +83,4 @@ jobs:
           app-name: "blacklist-butler"
           slot-name: "Production"
           package: ${{ github.workspace }}/release.zip
-          startup-command: "npm run env -- bun --bun run src/index.ts"
+          startup-command: 'cd /home/site/wwwroot && exec ./blacklist-butler'

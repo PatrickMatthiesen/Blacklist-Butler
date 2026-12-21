@@ -1,25 +1,28 @@
-## --- Base dependencies layer ---
-## Use official Bun image (uses Debian slim) https://hub.docker.com/r/oven/bun/tags
-FROM oven/bun:1 AS deps
+FROM oven/bun:1.5.0 AS base
 WORKDIR /app
 COPY package.json bun.lock ./
 COPY patches ./patches
+
+FROM base AS build
+RUN bun install --frozen-lockfile
+COPY tsconfig.json ./
+COPY src src
+RUN bun build --compile --aot src/index.ts --outfile /app/blacklist-butler
+
+FROM base AS deps
 RUN bun install --frozen-lockfile --production
 
-## --- Runtime image ---
-FROM oven/bun:1 AS runtime
+FROM oven/bun:1.5.0 AS runtime
 WORKDIR /app
-ENV NODE_ENV=production\
+ENV NODE_ENV=production \
     PORT=3000
 
-# Copy only production node_modules and source code needed at runtime
+# The shared image also runs the Bun migration scripts.
 COPY --from=deps /app/node_modules node_modules
 COPY src src
 COPY package.json bun.lock tsconfig.json ./
-
-# (Optional) if you transpile in future, copy dist instead of src.
-# Credentials / data (firebase key, guild data) are mounted at runtime via docker-compose.
+COPY --from=build --chmod=0755 /app/blacklist-butler /app/blacklist-butler
 
 USER bun
 EXPOSE 3000
-ENTRYPOINT ["bun","src/index.ts"]
+ENTRYPOINT ["/app/blacklist-butler"]

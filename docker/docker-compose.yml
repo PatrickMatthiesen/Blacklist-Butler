@@ -1,8 +1,8 @@
 services:
   blacklist-butler:
-    build: 
+    build:
       context: ..
-      dockerfile: ./docker/Dockerfile
+      dockerfile: Dockerfile
     container_name: blacklist-butler
     restart: unless-stopped
     ports:
