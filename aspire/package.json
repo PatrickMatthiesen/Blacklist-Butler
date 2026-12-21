@@ -20,7 +20,7 @@
     "watch": "bun run aspire:dev"
   },
   "dependencies": {
-    "vscode-jsonrpc": "^8.2.1"
+    "vscode-jsonrpc": "^10.0.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
