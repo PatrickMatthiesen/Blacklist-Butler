@@ -28,7 +28,7 @@
   "homepage": "https://github.com/DarkLordOfDeadstiny/Blacklist-Butler#readme",
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
-    "discord.js": "14.28.1",
+    "discord.js": "14.29.0",
     "firebase-admin": "14.7.0"
   },
   "devDependencies": {
