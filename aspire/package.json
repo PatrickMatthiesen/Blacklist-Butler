@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "nodemon": "^3.1.14",
+    "nodemon": "^3.1.15",
     "typescript": "^7.1.2"
   },
   "overrides": {
